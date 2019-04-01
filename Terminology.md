@@ -2,9 +2,9 @@ Here are definitions for some of the other terms used in this class library.
 
 ## Parquets
 
-Outside the context of this library, a **parquet** (pronounced *pärˈkā*, i.e. "par-kay", in the United States) is a kind of flooring composed of wooden blocks arranged in a geometric pattern.
+* Outside the context of this library, a **parquet** (in the United States pronounced *pärˈkā*, i.e. "par-kay") is flooring composed of wooden blocks in a geometrical arrangement.
 
-Within the context of this library, a **parquet** is the smallest interactive unit of the game word.  The world is, at the atomic level, composed of parquets and these are the units with which the player builds and that are available in the map editor.
+* Within the context of this library, a **parquet** is the smallest interactive unit of the game word.  The world is, at the atomic level, composed of parquets and these are the units with which the player builds and that are available in the map editor.
 
 Oftentimes in the context of other libraries or games the word "tile" is used to mean something similar; the word "parquet" is employed here to avoid ambiguity, underscoring that what is being discussed is a specific part of game logic, not a style of graphics.
 
