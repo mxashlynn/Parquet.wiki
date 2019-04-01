@@ -35,8 +35,8 @@ Here are definitions for some of the other terms used in this class library.
 
 * The **Map** is the entirety of the playable game world.
 
-* **MapRegion**s are sections of the game world in play.  One of these is playable at a time.  All of a given Map Region's parquets exists on the same elevation level, although regions may be higher or lower than one another.  Exits from the current region to other regions may be defined at any specific location.
+* **Map Region**s are sections of the game world in play.  Exactly one of these is in play at a time.  Map Regions are composed of stacks of parquets.  All of a given Map Region's parquets exists on the same elevation level, although regions may be higher or lower than one another.  Exits from the current region to other regions may be defined at any specific location.
 
-* **MapChunkGrid**s are sections of the game world before play begins.  They consist of Map Chunks together with points that have been designated as exits or spawn locations.  Map Regions may be generated from MapChunkGrids in a procedural process at the time of load.
+* **Map Chunk Grid**s are sections of the game world equivalent to Map Regions, but in an uninitialized state before play begins.  They consist of Map Chunks together with locations that have been designated as exits or spawn points.  Map Regions may be generated from Map Chunk Grids in a procedural process at the time of load.
 
-* **MapChunk**s are subsections of a Map Chunk Grid.  They come in two flavors: they may either be instructions indicating the type of terrain to generate procedurally, or they me be hand-edited segments to be loaded as they are.
+* **Map Chunk**s are small subsections of the Map.  They come in two flavors: they may be either "Handmade" — that is, segments of parquets that will be loaded exactly as they are — or tokens instructing the procedural generation routines what type of parquets to generate on load.
