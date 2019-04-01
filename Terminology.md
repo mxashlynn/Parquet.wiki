@@ -1,5 +1,3 @@
-# Definitions
-
 First, let us define the word that makes the name of the library.
 
 ## Parquets
@@ -17,19 +15,19 @@ Parquets exist in stacks.  At any given location on the map, there may be up to 
 * Blocks
 * Floors
 
-Parquets are defined once and used many times throughout the game world's map.  Once a type of parquet is defined, each parquet of that type shares all the mechanical attributes of the definition.  For example, all silver coin collectible award the player the same amount of money.
+Parquets are defined once and used many times throughout the game world's map.  Once a type of parquet is defined, each parquet of that type shares all the mechanical attributes of the definition.  For example, all silver coin collectibles award the player the same amount of money.
 
 Some types of parquets, notably floors and blocks, may have statuses that are particular to a specific location; for example, the block at this location has been damaged, but that other one has not.
 
 ## Types of Parquets
 
-* **Floor**s are a type of parquet.  They are the lowest layer of parquets, providing a background and context for other parquets and the various characters that inhabit the world.  Floors may be either filled in or dug out; if they are dug out they can contain liquid Blocks.  Natural surfaces are implemented as floors.  Grass, sand, and ceramic tile are all examples of floors.
+* **Floor**s are a type of parquet.  They are the lowest layer of parquets, providing a background and context for other parquets and the various characters that inhabit the world.  Floors may be either filled in or dug out; if they are dug out they can contain liquid blocks.  Natural surfaces are implemented as floors.  Grass, sand, and ceramic tile are all examples of floors.
 
-* **Block**s are a type of parquet.  They exist in a layer above floors and below furnishings.  Blocks are the most complex type of parquet, often the layer with which the player and other characters are interacting.  They may be gathered with the appropriate tools, broken down into collectible, or crafted and placed in the world by the player.  They form walls, plants, and many other natural or artificial objects.  Blocks come in two flavors: solid or liquid; if liquid, they can only exist on the map on top of floors that are dug out.
+* **Block**s are a type of parquet.  They exist in a layer above floors and below furnishings.  Blocks are the most complex type of parquet, often the layer with which the player and other characters are interacting.  They may be gathered with the appropriate tools, broken down into collectibles, or crafted and placed in the world by the player.  They form walls, plants, and many other natural or artificial objects.  Blocks come in two flavors: solid or liquid; if liquid, they can only exist on the map on top of floors that are dug out.
 
-* **Furnishing**s are a type of parquet.  They exist in a layer above blocks and below collectible.  Furnishings are complex parquets that can have special behaviors.  Often they are crafted objects and may be placed or removed by the player.  Chests, doors, chairs, tables, light sources, and crafting stations are all examples of furnishings.
+* **Furnishing**s are a type of parquet.  They exist in a layer above blocks and below collectibles.  Furnishings are complex parquets that can have special behaviors.  Often they are crafted objects and may be placed or removed by the player.  Chests, doors, chairs, tables, light sources, and crafting stations are all examples of furnishings.
 
-* **Collectible**s are a type of parquet.  They are the topmost layer of parquets.  Collectible are simple parquets that represent items on the map that characters such as the player may pick up.  Often, they form as a result of breaking down a block.  Collectible may also be abstract entities such as hearts that grant health.  Flower petals, pinecones, silver coins, and copper ore are all examples of collectible.
+* **Collectible**s are a type of parquet.  Constituting the topmost layer, collectibles are simple parquets that represent items on the map that characters (such as the player) may pick up.  Often, they form as a result of breaking down blocks.  Collectible may be abstract entities such as health-granting hearts.  Flower petals, pinecones, silver coins, and copper ore are all also examples of collectibles.
 
 ## Other Terms
 
