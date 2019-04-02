@@ -1,14 +1,14 @@
-Here are definitions for some of the other terms used in this class library.
+Here are definitions for some of the terms used in this class library.
 
 ## Parquets
 
 * Outside the context of this library, a **parquet** (in the United States pronounced *pärˈkā*, i.e. "par-kay") is flooring composed of wooden blocks in a geometrical arrangement.
 
-* Within the context of this library, a **parquet** is the smallest interactive unit of the game word.  The world is, at the atomic level, composed of parquets and these are the units with which the player builds and that are available in the map editor.
+* Within the context of this library, a **parquet** is the smallest interactive unit of the game world.  The world is, at the atomic level, composed of parquets and these are the units with which the player builds and that are available in the map editor.
 
 Oftentimes in the context of other libraries or games the word "tile" is used to mean something similar; the word "parquet" is employed here to avoid ambiguity, underscoring that what is being discussed is a specific part of game logic, not a style of graphics.
 
-Parquets are defined once and used many times throughout the game world's map.  Once a type of parquet is defined, each parquet of that type shares all the mechanical attributes of the definition.  For example, all silver coin collectibles award the player the same amount of money.
+Parquets are defined once and used many times throughout the game world's 2D map.  Once a type of parquet is defined, each parquet of that type shares all the mechanical attributes of the definition.  For example, all silver coin collectibles award the player the same amount of money.
 
 Some types of parquets, notably floors and blocks, may have statuses that are particular to a specific location; for example, the block at this location has been damaged, but that other one has not.
 
@@ -16,7 +16,7 @@ Some types of parquets, notably floors and blocks, may have statuses that are pa
 
 * **Parquet Stacks** hold parquets during game play.  Up to four parquets may simultaneously occupy a given location on the map, arranged as follows from top to bottom:
 
-* Collectible
+* Collectibles
 * Furnishings
 * Blocks
 * Floors
@@ -43,19 +43,19 @@ Another example is:
 
 * **Furnishing**s are a type of parquet.  They exist in a layer above blocks and below collectibles.  Furnishings are complex parquets that can have special behaviors.  Often they are crafted objects and may be placed or removed by the player.  Chests, doors, chairs, tables, light sources, and crafting stations are all examples of furnishings.
 
-* **Collectible**s are a type of parquet.  Constituting the topmost layer, collectibles are simple parquets that represent items on the map that characters (such as the player) may pick up.  Often, they form as a result of breaking down blocks.  Collectible may be abstract entities such as health-granting hearts.  Flower petals, pinecones, silver coins, and copper ore are all also examples of collectibles.
+* **Collectible**s are a type of parquet.  Constituting the topmost layer, collectibles are simple parquets that represent items on the map that characters (such as the player) may pick up.  Often, they form as a result of breaking down blocks.  Collectibles may be abstract entities such as health-granting hearts.  Flower petals, pinecones, silver coins, and copper ore are all also examples of collectibles.
 
 ## Inventory-Related Terms
 
 * The player carries objects from the game world around with them in their **Inventory**.
 
-* An **Item** is an any game object in the inventory.  Items never exist on the map, although they may be equivalent to parquets that exist on the map.
+* An **Item** is any game object in the inventory.  Items never exist on the map, although they may be equivalent to parquets that exist on the map.
 
-* In the right circumstances, the player may remove parquets from the map.  When a player does so, the parquets become items.  Furnishings and Blocks are said to be **Gather**ed from the map in this way, while Collectables are said to be **Collect**ed.  This distinction is important on the game design and implementation level but is invisible to the player.
+* In the right circumstances, the player may remove parquets from the map.  When a player does so, the parquets become items.  Furnishings and Blocks are said to be **Gather**ed from the map in this way, while Collectibles are said to be **Collect**ed.  This distinction is important on the game design and implementation level but is invisible to the player.
 
 ## Map-Related Terms
 
-* The **Map** is the entirety of the playable game world.
+* The **Map** is a 2D space, the entirety of the playable game world.
 
 * **Map Region**s are sections of the game world in play.  Exactly one of these is in play at a time.  Map Regions are composed of stacks of parquets.  All of a given Map Region's parquets exists on the same elevation level, although regions may be higher or lower than one another.  Exits from the current region to other regions may be defined at any specific location.
 
