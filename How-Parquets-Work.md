@@ -15,17 +15,17 @@ Parquets are normally arranged in **Parquet Stacks**.  In a stack, a given locat
 
 As an example, a Parquet Stack might consist of:
 
-    * a feather Collectible
-    * on a birdhouse Furnishing
-    * in a pine tree Block
-    * growing on a grass forest Floor.
+* a feather Collectible
+* on a birdhouse Furnishing
+* in a pine tree Block
+* growing on a grass forest Floor.
 
 Another example is:
 
-    * a rubber duck Collectible
-    * and no Furnishing
-    * on a water Block
-    * sitting in a **dug out** porcelain basin Floor.
+* a rubber duck Collectible
+* and no Furnishing
+* on a water Block
+* sitting in a *dug out* porcelain basin Floor.
 
 The player automatically interacts with Collectibles when moving onto their location.  Other parquets require mediation for interaction.
 
