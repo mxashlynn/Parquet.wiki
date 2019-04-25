@@ -1,8 +1,5 @@
 # Detecting Rooms
 
-## Caveat
-This algorithm FAILS for cases where (1) a room contains a disconnected Block-island and (2) where an Obstructing Block is between the Walkable Area and the Perimeter.  Revise!
-
 ## Definitions
 
 *Coordinates* are given in (x, y).
@@ -84,27 +81,49 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
     3. _Optimization_.  Discard any lists of Walkable Spaces that are marked invalid.
     4. _Optimization_.  Discard any lists of Walkable Spaces containing fewer than the VWA's Minimum Spaces.
     5. We now have all the Potential Walkable Areas.
-2. Find all Potential Rooms
-    1. For each Potential Walkable Area, find all of the Spaces that are Just Outside the area.
-        * For each Space in the Just Outside list, if it is an Enclosing Space add it to a Potential Perimeter.
-            * _Optimization_.  Otherwise, discard this Potential Walkable Area as its Potential Room cannot be valid.
-        * Pair this Potential Perimeter with the Potential Walkable Area from step 1 and add the pair to a collection of Potential Rooms.
+2. Validate Walkable Areas
+    1. For each Potential Room, begin at an arbitrary Space within the VWA and perform a 4-connected Depth-First Search with Iterative Deepening, where the search's maximum depth is set to the number of Spaces in the PWA.
+    2. If the search does not return the same number of Spaces as the VWA, discard this PWA.
+
+3. Find the Seeds for the Potential Perimeters
+    1. For each Potential Walkable Area:
+        1. Find the four Extrema of the Potential Walkable Area.  That is, find those Spaces in the PWA such that:
+            * Their x Coordinate is the greatest of all x Coordinates in the PWA;
+            * Their x Coordinate is the least of all x Coordinates in the PWA;
+            * Their y Coordinate is the greatest of all y Coordinates in the PWA;
+            * Their y Coordinate is the least of all y Coordinates in the PWA;
+            If more than one Space corresponds to one of these categories, they are equivalent, choose one arbitrarily.
+        2. Find the Space that is Just Outside each Extreme in the direction of that Extreme's extreme Coordinate.
+            * If this Space is an Enclosing Space, add it to a list of potential perimeter Seeds.
+            * Otherwise, the space must be an Obstructing Space.  In this case:
+                1. Find the next Space in the direction of the extreme Coordinate and increment a Step Counter.
+                    * If the next Space is an Enclosing Space, add it to the Seeds list and move on to the next Extreme.
+                2. Add the Step Counter to the number of Spaces in the PWA.
+                    * If the sum is greater than the maximum number of Walkable Spaces in a Room, then loop to step 1 above.
+                    * Otherwise, discard this Potential Walkable Area, it cannot be a valid Room.
+            Note that the Step Counter is cumulative across all Extrema.
+    2. We now have all Seeds.
+4. Find All Valid Perimeters
+    1. For each set of Seeds:
+        1. Pick an arbitrary Space, _s0_, from the Seed set.
+            1. Find a neighbor of _s0_ that is also an Enclosing Space.
+                * If no such neighbor exists, discard the Potential Walkable Area that generated this Seed list, it cannot be a valid Room.
+                * Otherwise, call this neighbor _s1_.
+            2. Beginning at _s1_ perform a Depth-First Search.
+            3. Inspect the results.
+                * If the results includes all Seeds in the current set, the results are a Valid Perimeter that fully encloses the PWA.
+                * Otherwise, discard this Potential Walkable Area, it cannot be a valid Room.
+    2. We now have all Valid Perimeters.
+5. Construct the Potential Rooms
+    1. Pair each Valid Perimeter from step 2 with the Potential Walkable Area that generated it, and add the pair to a collection of Potential Rooms.
     2. We now have all Potential Rooms.
-    3. _Optimization_. For each Potential Room, if 
+6. Validate Rooms.
+    1. For each Potential Room, if:
         * its VWA does not contain at least one Entry Space _and_
         * its VP does not contain at least one Entry Space,
-    then it cannot be a Valid Room so discard this Potential Room.
-3. Validate Perimeters
-    1. For each Potential Room, begin at an arbitrary Space in the PP and perform a 4-connected DFS-ID.
-    2. If the search does not return every other Space within the PP, discard the Potential Room.
-4. Validate Walkable Areas.
-    1. For each Potential Room, begin at an arbitrary Space within the VWA and perform a 4-connected DFS-ID.
-    2. If the search does not return every other Space in the VWA, discard the Potential Room.
-5. Validate Rooms.
-    1. For each Potential Room:
-        * For each Space in the VWA, ensure that there is a Space in the VP in each of the 4-connected directions, at some distance.  (*HOW DO WE DO THIS EFFICIENTLY?*)  If not, discard this Potential Room.
+    then discard this Potential Room, it cannot be a Valid Room.
     2. We now have all Valid Rooms.
-6) Determine Room Types
+7. Determine Room Types
     1. For each Valid Room:
         * Compare WPA and PP Space counts, and WPA and PP Space contents against the list of Room Recipes.
         * Sort matching Room Recipe by their priority.  The highest priority match is the Type of this Valid Room.
