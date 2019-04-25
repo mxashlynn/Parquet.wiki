@@ -82,10 +82,10 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
     4. _Optimization_.  Discard any lists of Walkable Spaces containing fewer than a Room's minimum allowable Space count.
     5. We now have all the Potential Walkable Areas.
 2. Validate Walkable Areas
-    1. For each Potential Room, begin at an arbitrary Space within the VWA and perform a 4-connected Depth-First Search with Iterative Deepening, where the search's maximum depth is set to the number of Spaces in the PWA.
-    2. If the search does not return the same number of Spaces as the VWA, discard this PWA.
-
-3. Find the Seeds for the Potential Perimeters
+    1. For each Potential Room, begin at an arbitrary Space within the PWA and perform a 4-connected Depth-First Search with Iterative Deepening, where the search's maximum depth is set to the number of Spaces in the PWA.
+    2. If the search does not return the same number of Spaces as the PWA, discard this PWA.
+    3. We now have all Valid Walkable Areas.
+3. Find Seeds for the Potential Perimeters
     1. For each Potential Walkable Area:
         1. Find the four Extrema of the Potential Walkable Area.  That is, find those Spaces in the PWA such that:
             * Their x Coordinate is the greatest of all x Coordinates in the PWA;
