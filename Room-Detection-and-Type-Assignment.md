@@ -1,12 +1,26 @@
 # Detecting Rooms
 
+TODO:  Add illustrations.
+
+## Motivation
+
+One of the primary features of the game is to allow the player to build and alter structures of various kinds.
+
+To represent these structures in terms of the game's mechanics, and to work with them in code, they are modeled as specific rooms.  Rooms may have particular types, suited to particular uses.
+
+Of course, the player may have any number of intended purposes for a given construction.
+
+But from the perspective of the game's rules, it is necessary to keep a running list of all rooms that those rules recognize in the play space at any given time.
+
+This list must be continually updated as the player plays.
+
+The following algorithm and accompanying set of definitions solves this problem.
+
+As the construction and updating of this list is likely to be one of the most expensive tasks that the software carries out on a regular basis, the algorithm is intended to be as efficient as possible while still being fairly easy to comprehend.
+
 ## Definitions
 
-The algorithm operates over a 2D graph laid out in a rectilinear grid.
-
-*4-connected* means that any given node in this graph may be connected to at most 4 other nodes, and that the connections exist in two orthogonal dimensions.
-
-*Coordinates* of graph nodes are given in (x, y).
+The algorithm primarily considers ParquetStacks.
 
 A *ParquetStack* is a collection of parquets containing at most one of each type of parquet:
 1. a Floor;
@@ -14,11 +28,25 @@ A *ParquetStack* is a collection of parquets containing at most one of each type
 3. a Furnishing;
 4. a Collectible.
 
+The algorithm distinguishes between several classes of parquets.
+
 An *Enclosing Furnishing* is a Furnishing marked as Enclosing at design time. (E.g., doors are Enclosing.)
 
 An *Entry Furnishing* is a Furnishing marked as an Entry at design time. (E.g., stairs and doors are Entry.)
 
 A *Liquid Block* is a Block marked as Liquid at design time. (E.g., water blocks are Liquid.)
+
+***
+
+The algorithm operates over Regions and Subregions.
+
+*Regions* are collections of ParquetStacks arranged in a rectilinear grid.  We can think of each Region as a graph where the each node is a particular ParquetStack.
+
+*Subregions* are any subset of ParquetStacks that are contained in a Region.  Thus, they are a sub-graph.
+
+*4-connected* means that any given node in these graphs may be connected to at most 4 other nodes, and that the connections exist in two orthogonal dimensions.
+
+*Coordinates* of graph nodes are given in (x, y).
 
 A *Space* is a ParquetStack together with its Coordinates on the grid.  From now on, graph nodes will be referred to as Spaces.
 
@@ -64,6 +92,7 @@ A *Valid Room* is a Potential Room such that:
 2) Together, its Valid Walkable Area and its Valid Perimeter contain at least one Entry Space.
 
 Valid Rooms also track their location via the Coordinates of their upper-leftmost Space.
+
 Valid Rooms also track their assigned Type.
 
 A Space is said to be *Just Outside* a Potential Walkable Area iff:
