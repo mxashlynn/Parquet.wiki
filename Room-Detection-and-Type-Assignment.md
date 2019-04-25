@@ -174,7 +174,7 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
             * _Optimization_.  If both the Player and the altered Space are within a known room:
                 1. Find a square Subregion that fully encloses the current room.
                 2. Remove the current room from the list of Valid Rooms.
-                3. Repeat the "Once a Region Finishes Loading" algorithm, but instead of over the entire Region, only over the Subregion.
+                3. Perform the "Once a Region Finishes Loading" algorithm over the Subregion.
             * _Least Optimal Path_.  Otherwise:
                 1. Remove all rooms from the list of Valid Rooms.
-                3. Repeat the "Once a Region Finishes Loading" algorithm.
+                2. Perform the "Once a Region Finishes Loading" algorithm over the entire Region.
