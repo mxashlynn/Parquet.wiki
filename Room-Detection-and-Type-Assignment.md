@@ -23,7 +23,7 @@ A *Liquid Block* is a Block marked as Liquid at design time. (E.g., water blocks
 A *Space* is a ParquetStack together with its Coordinates on the grid.  From now on, graph nodes will be referred to as Spaces.
 
 A *Walkable Space* is a Space such that:
-1) It has a non-null Floor; _and_
+1) It has a Floor; _and_
 2) It does not have a Block; _and_
 3) it does not have an Enclosing Furnishing.
 
