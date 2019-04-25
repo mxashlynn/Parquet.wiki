@@ -75,11 +75,11 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
     2. At each Space _s_ for which _s_ is a Walkable Space, examines the two neighbors of _s_ which have already been encountered. (These are the Space to the left of _s_ and the Space above _s_ .)
         * If both neighbors are non-Walkable Spaces, create a new list of Walkable Spaces and add _s_;
         * If only one neighbor is a Walkable Space, add _s_ to the list of spaces that contains that neighbor;
-            * If adding _s_ to the list of spaces would bring the space count above the VWA Maximum Space count, mark the list as invalid.
+            * If adding _s_ to the list of spaces would bring the space count above a Room's maximum allowable Space count, mark the list as invalid.
         * If both neighbors are Walkable Spaces, merge their lists and add _s_ to it.
-            * If adding _s_ to the list of spaces would bring the space count above the VWA Maximum Space count, mark the list as invalid.
+            * If adding _s_ to the list of spaces would bring the space count above a Room's maximum allowable Space count, mark the list as invalid.
     3. _Optimization_.  Discard any lists of Walkable Spaces that are marked invalid.
-    4. _Optimization_.  Discard any lists of Walkable Spaces containing fewer than the VWA's Minimum Spaces.
+    4. _Optimization_.  Discard any lists of Walkable Spaces containing fewer than a Room's minimum allowable Space count.
     5. We now have all the Potential Walkable Areas.
 2. Validate Walkable Areas
     1. For each Potential Room, begin at an arbitrary Space within the VWA and perform a 4-connected Depth-First Search with Iterative Deepening, where the search's maximum depth is set to the number of Spaces in the PWA.
@@ -117,7 +117,7 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
 5. Construct the Potential Rooms
     1. Pair each Valid Perimeter from step 2 with the Potential Walkable Area that generated it, and add the pair to a collection of Potential Rooms.
     2. We now have all Potential Rooms.
-6. Validate Rooms.
+6. Validate Rooms
     1. For each Potential Room, if:
         * its VWA does not contain at least one Entry Space _and_
         * its VP does not contain at least one Entry Space,
