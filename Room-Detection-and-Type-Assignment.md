@@ -2,7 +2,11 @@
 
 ## Definitions
 
-*Coordinates* are given in (x, y).
+The algorithm operates over a 2D graph laid out in a rectilinear grid.
+
+*4-connected* means that any given node in this graph may be connected to at most 4 other nodes, and that the connections exist in two orthogonal dimensions.
+
+*Coordinates* of graph nodes are given in (x, y).
 
 A *ParquetStack* is a collection of parquets containing at most one of each type of parquet:
 1. a Floor;
@@ -16,7 +20,7 @@ An *Entry Furnishing* is a Furnishing marked as an Entry at design time. (E.g., 
 
 A *Liquid Block* is a Block marked as Liquid at design time. (E.g., water blocks are Liquid.)
 
-A *Space* is a ParquetStack together with its Coordinates.
+A *Space* is a ParquetStack together with its Coordinates on the grid.  From now on, graph nodes will be referred to as Spaces.
 
 A *Walkable Space* is a Space such that:
 1) It has a non-null Floor; _and_
