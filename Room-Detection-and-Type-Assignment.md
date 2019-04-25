@@ -71,37 +71,37 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
 ### Once a Region Finishes Loading
 
 1) Find all Potential Walkable Areas
-  a) Scan an entire Region row-by-row by examining each ParquetStack in a given row.
-  b) At each Space _s_ for which _s_ is a Walkable Space, examines the two neighbors of _s_ which have already been encountered. (These are the Space to the left of _s_ and the Space above _s_ .)
-  b.i)  If both neighbors are non-Walkable Spaces, create a new list of Walkable Spaces and add _s_;
-  b.ii) If only one neighbor is a Walkable Space, add _s_ to the list of spaces that contains that neighbor;
-  b.iii) If both neighbors are Walkable Spaces, merge their lists and add _s_ to it.
-  c) We now have all the Potential Walkable Areas.
+    a) Scan an entire Region row-by-row by examining each ParquetStack in a given row.
+    b) At each Space _s_ for which _s_ is a Walkable Space, examines the two neighbors of _s_ which have already been encountered. (These are the Space to the left of _s_ and the Space above _s_ .)
+        i)  If both neighbors are non-Walkable Spaces, create a new list of Walkable Spaces and add _s_;
+        ii) If only one neighbor is a Walkable Space, add _s_ to the list of spaces that contains that neighbor;
+        iii) If both neighbors are Walkable Spaces, merge their lists and add _s_ to it.
+    c) We now have all the Potential Walkable Areas.
 2) Find all Potential Rooms
-  a) For each Potential Walkable Area, find all of the Spaces that are Just Outside the area.
-  a.i) For each Space in the Just Outside list, if it is an Enclosing Space add it to a Potential Perimeter.
-  a.ii) Pair this Potential Perimeter with the Potential Walkable Area from step 1 and add the pair to a collection of Potential Rooms.
-  b) We now have all Potential Rooms.
+    a) For each Potential Walkable Area, find all of the Spaces that are Just Outside the area.
+        i) For each Space in the Just Outside list, if it is an Enclosing Space add it to a Potential Perimeter.
+        ii) Pair this Potential Perimeter with the Potential Walkable Area from step 1 and add the pair to a collection of Potential Rooms.
+    b) We now have all Potential Rooms.
 3) Validate Perimeters
-  a) For each Potential Perimeter, begin at an arbitrary Space and perform a 4-connected Depth-First Search.
-  b) If the search returns every other Space in the PP, the PP is a Valid Perimeter.
-  c) Discard all Potential Rooms that do not have Valid Perimeters.
+    a) For each Potential Perimeter, begin at an arbitrary Space and perform a 4-connected Depth-First Search.
+    b) If the search returns every other Space in the PP, the PP is a Valid Perimeter.
+    c) Discard all Potential Rooms that do not have Valid Perimeters.
 4) Validate Walkable Areas.
-  a) If there are more Spaces in the Potential Room's PWA than the maximum, discard the area.
-  b) If there are fewer Spaces in the Potential Room's PWA than the minimum, discard the area.
-  c) Begin at an arbitrary Walkable Space within the VWA and perform a 4-connected Depth-First Search.
-  d) If the search does not return every other Space in the VWA, discard the Potential Room.
+    a) If there are more Spaces in the Potential Room's PWA than the maximum, discard the area.
+    b) If there are fewer Spaces in the Potential Room's PWA than the minimum, discard the area.
+    c) Begin at an arbitrary Walkable Space within the VWA and perform a 4-connected Depth-First Search.
+    d) If the search does not return every other Space in the VWA, discard the Potential Room.
 5) Validate Rooms.
-  a) For each Potential Room:
-  a.i) For each Space in the VWA, ensure that there is a Space in the VP in each of the 4-connected directions, at some distance.  (*HOW DO WE DO THIS EFFICIENTLY?*)  If not, discard this Potential Room.
-  a.ii) If the VWA does not contain at least one Entry Space _and_ the VP does not contain at least one Entry Space, discard this Potential Rom.
-  b) We now have all Valid Rooms.
+    a) For each Potential Room:
+        i) For each Space in the VWA, ensure that there is a Space in the VP in each of the 4-connected directions, at some distance.  (*HOW DO WE DO THIS EFFICIENTLY?*)  If not, discard this Potential Room.
+        ii) If the VWA does not contain at least one Entry Space _and_ the VP does not contain at least one Entry Space, discard this Potential Rom.
+    b) We now have all Valid Rooms.
 6) Determine Room Types
-  a) For each Valid Room:
-  a.i) Compare WPA and PP Space counts, and WPA and PP Space contents against the list of Room Recipes.
-  a.ii) Sort matching Room Recipe by their priority.  The highest priority match is the Type of this Valid Room.
+    a) For each Valid Room:
+        i) Compare WPA and PP Space counts, and WPA and PP Space contents against the list of Room Recipes.
+        ii) Sort matching Room Recipe by their priority.  The highest priority match is the Type of this Valid Room.
 
 ### During Play
 
 1) Once a Space's ParquetStack is Altered:
-  a) Repeat the above algorithm, but instead of over the entire Region, over the square subregion surrounding the altered Space whose dimensions are the maximum number of Walkable Spaces in a VWA.
+    a) Repeat the above algorithm, but instead of over the entire Region, over the square subregion surrounding the altered Space whose dimensions are the maximum number of Walkable Spaces in a VWA.
