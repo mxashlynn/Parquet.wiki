@@ -164,11 +164,16 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
 ### During Play
 
 1. Whenever A Space's ParquetStack Is Altered
-    1. _Optimization_.  If no Floors, Enclosing Blocks, or Enclosing Furnishings were added or removed from the ParquetStack, ignore this alteration.
-    2. _Optimization_.  Otherwise, if both the Player and the altered Space are within a known room:
-        1. Find a square Subregion that fully encloses the current room.
-        2. Remove the current room from the list of Valid Rooms.
-        3. Repeat the "Once a Region Finishes Loading" algorithm, but instead of over the entire Region, only over the Subregion.
-    3. Otherwise:
-        1. Remove all rooms from the list of Valid Rooms.
-        3. Repeat the "Once a Region Finishes Loading" algorithm.
+    1. _Optimization_.  Check what changed in the ParquetStack.
+        1. If no Floors, Blocks, or Furnishings were added or removed from the ParquetStack, ignore this alteration.
+        2. If not, then if no Enclosing Blocks or Enclosing Furnishings were added or removed from the ParquetStack:
+            * If the altered ParquetStack is within a known room, adjust the content of the room accordingly and repeat step "7. Determine Room Types" from the algorithm to update the room type.
+            * Otherwise, ignore this alteration.
+        3. In this case, Floors, Enclosing Blocks, or Enclosing Furnishings have changed.  So:
+            * If both the Player and the altered Space are within a known room
+                1. Find a square Subregion that fully encloses the current room.
+                2. Remove the current room from the list of Valid Rooms.
+                3. Repeat the "Once a Region Finishes Loading" algorithm, but instead of over the entire Region, only over the Subregion.
+            * Otherwise:
+                1. Remove all rooms from the list of Valid Rooms.
+                3. Repeat the "Once a Region Finishes Loading" algorithm.
