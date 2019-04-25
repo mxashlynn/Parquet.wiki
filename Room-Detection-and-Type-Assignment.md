@@ -64,26 +64,27 @@ Valid Rooms also track their assigned Type.
 
 A Space is said to be *Just Outside* a Potential Walkable Area iff:
 1) it is not in the PWA; _and_
-2) its Coordinates differ from those of a Space in the PWA by exactly +/- 1 in either X or Y but not both/
+2) its Coordinates differ from those of a Space in the PWA by exactly +/- 1 in either X or Y but not both.
 
 ## Algorithm
 
 ### Once a Region Finishes Loading
 
 1. Find all Potential Walkable Areas
-    1. Scan an entire Region row-by-row by examining each ParquetStack in a given row.
+    1. Scan an entire Region row-by-row by examining each Space in a given row.
     2. At each Space _s_ for which _s_ is a Walkable Space, examines the two neighbors of _s_ which have already been encountered. (These are the Space to the left of _s_ and the Space above _s_ .)
         * If both neighbors are non-Walkable Spaces, create a new list of Walkable Spaces and add _s_;
         * If only one neighbor is a Walkable Space, add _s_ to the list of spaces that contains that neighbor;
             * If adding _s_ to the list of spaces would bring the space count above the VWA Maximum Space count, mark the list as invalid.
         * If both neighbors are Walkable Spaces, merge their lists and add _s_ to it.
             * If adding _s_ to the list of spaces would bring the space count above the VWA Maximum Space count, mark the list as invalid.
-    3. Discard any lists of Walkable Spaces that are marked invalid.
-    4. Discard any lists of Walkable Spaces containing fewer than the VWA's Minimum Spaces.
+    3. _Optimization_.  Discard any lists of Walkable Spaces that are marked invalid.
+    4. _Optimization_.  Discard any lists of Walkable Spaces containing fewer than the VWA's Minimum Spaces.
     5. We now have all the Potential Walkable Areas.
 2. Find all Potential Rooms
     1. For each Potential Walkable Area, find all of the Spaces that are Just Outside the area.
         * For each Space in the Just Outside list, if it is an Enclosing Space add it to a Potential Perimeter.
+            * _Optimization_.  Otherwise, discard this Potential Walkable Area as its Potential Room cannot be valid.
         * Pair this Potential Perimeter with the Potential Walkable Area from step 1 and add the pair to a collection of Potential Rooms.
     2. We now have all Potential Rooms.
     3. _Optimization_. For each Potential Room, if 
