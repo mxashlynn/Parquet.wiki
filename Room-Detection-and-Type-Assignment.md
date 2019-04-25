@@ -22,7 +22,7 @@ A *Liquid Block* is a Block marked as Liquid at design time. (E.g., water blocks
 A *Space* is a ParquetStack together with its Coordinates.
 
 A *Walkable Space* is a Space such that:
-1) It has a non-null, non-empty Floor; _and_
+1) It has a non-null Floor; _and_
 2) It does not have a Block; _and_
 3) it does not have an Enclosing Furnishing.
 
