@@ -131,11 +131,10 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
 ### During Play
 
 1. Once a Space's ParquetStack is altered:
-    1. If both the Player and the altered Space are within a known room:
+    1. _Optimization_.  If both the Player and the altered Space are within a known room:
         1. Find a square Subregion that fully encloses the current room.
         2. Remove the current room from the list of Valid Rooms.
         3. Repeat the "Once a Region Finishes Loading" algorithm, but instead of over the entire Region, only over the Subregion.
     2. Otherwise:
-        1. Find a square Subregion that surrounds the altered Space and whose dimensions are the maximum number of Walkable Spaces in a Valid Room.
-        2. Find any Rooms that are entirely contained in the subregion and remove them from the list of Valid Rooms.
-        3. Repeat the "Once a Region Finishes Loading" algorithm, but instead of over the entire Region, only over the Subregion.
+        1. Remove all rooms from the list of Valid Rooms.
+        3. Repeat the "Once a Region Finishes Loading" algorithm.
