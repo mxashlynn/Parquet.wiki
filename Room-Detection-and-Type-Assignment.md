@@ -1,5 +1,8 @@
 # Detecting Rooms
 
+## Caveat
+This algorithm FAILS for cases where (1) a room contains a disconnected Block-island and (2) where an Obstructing Block is between the Walkable Area and the Perimeter.  Revise!
+
 ## Definitions
 
 *Coordinates* are given in (x, y).
