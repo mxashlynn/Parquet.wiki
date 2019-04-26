@@ -2,6 +2,15 @@
 
 TODO:  Add illustrations.
 
+***
+
+1. [Motivation](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#motivation)
+2. [Definitions](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#definitions)
+3. [Algorithm](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#algorithm)
+    1. [Once a Region Finishes Loading](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#once-a-region-finishes-loading)
+    2. [During Play](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#during-play)
+4. [See Also](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#see-also)
+
 ## Motivation
 
 One of the primary features of the game is to allow the player to build and alter structures of various kinds.
@@ -178,3 +187,11 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
             * _Least Optimal Path_.  Otherwise:
                 1. Remove all rooms from the list of Valid Rooms.
                 2. Perform the "Once a Region Finishes Loading" algorithm over the entire Region.
+
+## See Also
+
+* Map Regions
+* Rooms
+* Room Recipes
+* Parquets
+* Terminology
