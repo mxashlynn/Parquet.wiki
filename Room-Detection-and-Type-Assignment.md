@@ -1,7 +1,7 @@
 # Detecting Rooms
 
-TODO:  Add illustrations.
-TODO:  Add links in the See Also section.
+* TODO:  Add illustrations.
+* TODO:  Add links in the See Also section.
 
 ***
 
@@ -32,7 +32,7 @@ As the construction and updating of this list is likely to be one of the most ex
 
 The algorithm primarily considers ParquetStacks.
 
-A *ParquetStack* is a collection of parquets containing at most one of each type of parquet:
+A **ParquetStack** is a collection of parquets containing at most one of each type of parquet:
 1. a Floor;
 2. a Block;
 3. a Furnishing;
@@ -40,50 +40,50 @@ A *ParquetStack* is a collection of parquets containing at most one of each type
 
 The algorithm distinguishes between several classes of parquets.
 
-An *Enclosing Furnishing* is a Furnishing marked as Enclosing at design time. (E.g., doors are Enclosing.)
+An **Enclosing Furnishing** is a Furnishing marked as Enclosing at design time. (E.g., doors are Enclosing.)
 
-An *Entry Furnishing* is a Furnishing marked as an Entry at design time. (E.g., stairs and doors are Entry.)
+An **Entry Furnishing** is a Furnishing marked as an Entry at design time. (E.g., stairs and doors are Entry.)
 
-A *Liquid Block* is a Block marked as Liquid at design time. (E.g., water blocks are Liquid.)
+A **Liquid Block** is a Block marked as Liquid at design time. (E.g., water blocks are Liquid.)
 
 ***
 
 The algorithm operates over Regions and Subregions.
 
-*Regions* are collections of ParquetStacks arranged in a rectilinear grid.  We can think of each Region as a graph where the each node is a particular ParquetStack.
+**Regions** are collections of ParquetStacks arranged in a rectilinear grid.  We can think of each Region as a graph where the each node is a particular ParquetStack.
 
-*Subregions* are any subset of ParquetStacks that are contained in a Region.  Thus, they are a sub-graph.
+**Subregions** are any subset of ParquetStacks that are contained in a Region.  Thus, they are a sub-graph.
 
-*4-connected* means that any given node in these graphs may be connected to at most 4 other nodes, and that the connections exist in two orthogonal dimensions.
+**4-connected** means that any given node in these graphs may be connected to at most 4 other nodes, and that the connections exist in two orthogonal dimensions.
 
-*Coordinates* of graph nodes are given in (x, y).
+**Coordinates** of graph nodes are given in (x, y).
 
-A *Space* is a ParquetStack together with its Coordinates on the grid.  From now on, graph nodes will be referred to as Spaces.
+A **Space** is a ParquetStack together with its Coordinates on the grid.  From now on, graph nodes will be referred to as Spaces.
 
-A *Walkable Space* is a Space such that:
+A **Walkable Space** is a Space such that:
 1) It has a Floor; _and_
 2) It does not have a Block; _and_
 3) it does not have an Enclosing Furnishing.
 
-An *Enclosing Space* is a Space such that:
+An **Enclosing Space** is a Space such that:
 1) It has a non-Liquid Block; _or_
 2) It has an Enclosing Furnishing.
 
-An *Obstructed Space* is any space that is neither a Walkable Space nor an Enclosing Space.
+An **Obstructed Space** is any space that is neither a Walkable Space nor an Enclosing Space.
 These include Spaces without floors and Spaces with Liquid Blocks.
 
-An *Entry Space* is a Walkable Space or an Enclosing Space that contains an Entry Furnishing.
+An **Entry Space** is a Walkable Space or an Enclosing Space that contains an Entry Furnishing.
 
-A *Potential Walkable Area* is a collection of 4-connected Walkable Spaces.
+A **Potential Walkable Area** is a collection of 4-connected Walkable Spaces.
 
-A *Valid Walkable Area* is a Potential Walkable Area such that:
+A **Valid Walkable Area** is a Potential Walkable Area such that:
 1) there are at least the minimum number of Walkable Spaces; _and_
 2) there are no more than the maximum number of Walkable Spaces; _and_
 3) given an arbitrary Walkable Space within the PWA it is possible to reach every other Walkable Space in the PWA using only 4-connected movements to only other Walkable Spaces.  (That is, without ever "stepping on" a non-Walkable Space.)
 
-A *Potential Perimeter* is a collection of 4-connected Enclosing Spaces.
+A **Potential Perimeter** is a collection of 4-connected Enclosing Spaces.
 
-A *Valid Perimeter* is a Potential Perimeter such that:
+A **Valid Perimeter** is a Potential Perimeter such that:
 1) given an arbitrary Enclosing Space within the PP it is possible to reach every other Enclosing Space in the PP using only 4-connected movements to only other Enclosing Spaces.  (That is, without ever "stepping on" a non-Enclosing Space.)
 
 _Note_ that both Valid Walkable Areas and Valid Perimeters have the following property:
@@ -93,11 +93,11 @@ _Note_ further that this means Perimeters may contain spurs intruding into the e
 
 _Note_ also that Perimeters and Walkable Areas may surround Obstructing Spaces but may not contain them.
 
-A *Potential Room* is:
+A **Potential Room** is:
 1) a Valid Walkable Area;
 2) a Valid Perimeter;
 
-A *Valid Room* is a Potential Room such that:
+A **Valid Room** is a Potential Room such that:
 1) every space in its Valid Walkable Area is surrounded by it's Valid Perimeter; _and_
 2) Together, its Valid Walkable Area and its Valid Perimeter contain at least one Entry Space.
 
@@ -105,7 +105,7 @@ Valid Rooms also track their location via the Coordinates of their upper-leftmos
 
 Valid Rooms also track their assigned Type.
 
-A Space is said to be *Just Outside* a Potential Walkable Area iff:
+A Space is said to be **Just Outside** a Potential Walkable Area iff:
 1) it is not in the PWA; _and_
 2) its Coordinates differ from those of a Space in the PWA by exactly +/- 1 in either X or Y but not both.
 
