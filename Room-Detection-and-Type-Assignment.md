@@ -1,6 +1,7 @@
 # Detecting Rooms
 
 TODO:  Add illustrations.
+TODO:  Add links in the See Also section.
 
 ***
 
@@ -172,7 +173,7 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
 
 ### During Play
 
-1. Whenever A Space's ParquetStack Is Altered
+1. Whenever a Space's ParquetStack Is Altered
     1. Check what changed in the ParquetStack.
         1. If no Floors, Blocks, or Furnishings were added or removed from the ParquetStack:
             * _Optimization_.  Ignore this alteration.
@@ -194,4 +195,4 @@ A Space is said to be *Just Outside* a Potential Walkable Area iff:
 * Rooms
 * Room Recipes
 * Parquets
-* Terminology
+* [Terminology](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Terminology)
