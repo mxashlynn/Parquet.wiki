@@ -1,8 +1,15 @@
-Welcome to the ParquetClassLibrary wiki!
-
+Parquet targets the following features:
+ 
+    1) A peaceful 2D overworld map that may be explored.
+    2) Simple free-form building mechanics allowing player characters to create homes in the world.
+    3) Resource collection mechanics allowing players to upgrade their homes and tools.
+    4) A simple crafting system allowing players to unlock new tools and building materials.
+    5) Interactive NPCs.
+    6) A quest system encouraging players to build particular building types.
+    7) Dialogue and narrative delivery.
 
 This is a work in progress; for now, please check out:
 
-* [Project Read Me](https://github.com/mxashlynn/ParquetClassLibrary/blob/master/README.md)
-* [Terminology](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Terminology) used in this library
-* [Lessons Learned Living Document](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Lessons-Learned-Living-Document)
+* [Project Read Me](https://github.com/mxashlynn/Parquet/blob/master/README.md)
+* [Terminology](https://github.com/mxashlynn/Parquet/wiki/Terminology) used in this library
+* [Lessons Learned Living Document](https://github.com/mxashlynn/Parquet/wiki/Lessons-Learned-Living-Document)
