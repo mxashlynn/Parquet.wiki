@@ -124,7 +124,7 @@ A Space is said to be **Just Outside** a Potential Walkable Area iff:
 1. Find all Potential Walkable Areas
     1. Scan an entire Region row-by-row by examining each Space in a given row.
     2. At each Space _s_ for which _s_ is a Walkable Space, examines the two neighbors of _s_ which have already been encountered. (These are the Space to the left of _s_ and the Space above _s_ .)
-        <img src="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Scanning.png" alt="s and its previously encountered neighbors." width="164">
+        <img src="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Scanning.png" alt="s and its previously encountered neighbors." width="200">
         * If both neighbors are non-Walkable Spaces, create a new list of Walkable Spaces and add _s_;
         * If only one neighbor is a Walkable Space, add _s_ to the list of spaces that contains that neighbor;
             * If adding _s_ to the list of spaces would bring the space count above a Room's maximum allowable Space count, mark the list as invalid.
