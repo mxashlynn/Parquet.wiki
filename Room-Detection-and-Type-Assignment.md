@@ -147,7 +147,7 @@ A Space is said to be **Just Outside** a Potential Walkable Area iff:
             <img src="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Extrema.png" alt="A walkable area and its extrema." width="200"><br />
             If more than one Space corresponds to one of these categories, they are equivalent so choose one arbitrarily.
         2. Find the Space that is Just Outside each Extreme in the direction of that Extreme's extreme Coordinate.
-            <img src="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Just-Outside.png" alt="A walkable area and the Spaces just outside its extrema." width="200"><br />
+            <br /><img src="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Just-Outside.png" alt="A walkable area and the Spaces just outside its extrema." width="274"><br />
             * If this Space is an Enclosing Space, add it to a list of potential perimeter Seeds.
             * Otherwise, the space must be an Obstructing Space.  In this case:
                 1. Find the next Space in the direction of the extreme Coordinate and increment a Step Counter.
