@@ -1,16 +1,16 @@
 # Detecting Rooms
 
-* TODO:  Add illustrations.
 * TODO:  Add links in the See Also section.
 
 ***
 
 1. [Motivation](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#motivation)
-2. [Definitions](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#definitions)
-3. [Algorithm](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#algorithm)
+2. [Examples](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#examples)
+3. [Definitions](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#definitions)
+4. [Algorithm](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#algorithm)
     1. [Once a Region Finishes Loading](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#once-a-region-finishes-loading)
     2. [During Play](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#during-play)
-4. [See Also](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#see-also)
+5. [See Also](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#see-also)
 
 ## Motivation
 
@@ -27,6 +27,10 @@ This list must be continually updated as the player plays.
 The following algorithm and accompanying set of definitions solves this problem.
 
 As the construction and updating of this list is likely to be one of the most expensive tasks that the software carries out on a regular basis, the algorithm is intended to be as efficient as possible while still being fairly easy to comprehend.
+
+## Examples
+
+TODO: Add example illustrations here.
 
 ## Definitions
 
