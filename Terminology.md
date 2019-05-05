@@ -38,7 +38,7 @@ Here are definitions for some of the terms used in this class library.
     * 1 Federation Credit
     * Wrist & Ankle Restraints
 
-*See [How Parquets Work](https://github.com/mxashlynn/ParquetClassLibrary/wiki/How-Parquets-Work).*
+*See [How Parquets Work](https://github.com/mxashlynn/Parquet/wiki/How-Parquets-Work).*
 
 ## Inventory-Related Terms
 
