@@ -32,6 +32,9 @@ As the construction and updating of this list is likely to be one of the most ex
 ## Examples
 
 ![Illustrations of 8 example valid Rooms.](https://github.com/mxashlynn/ParquetClassLibrary/blob/master/Wiki/Algorithms/Valid_Rooms.png)
+
+***
+
 ![Illustrations of 6 example invalid Rooms.](https://github.com/mxashlynn/ParquetClassLibrary/blob/master/Wiki/Algorithms/Invalid_Rooms.png)
 
 ## Definitions
