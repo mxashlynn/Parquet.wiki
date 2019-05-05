@@ -1,7 +1,6 @@
 # Detecting Rooms
 
-* Add more illustrations to the algorithm.
-* Add links to the See Also section.
+* TODO: Add links to the See Also section.
 
 ***
 
@@ -62,6 +61,8 @@ The algorithm operates over Regions and Subregions.
 **Subregions** are any subset of ParquetStacks that are contained in a Region.  Thus, they are a sub-graph.
 
 **4-connected** means that any given node in these graphs may be connected to at most 4 other nodes, and that the connections exist in two orthogonal dimensions.
+
+![A node and its 4-connected neighbors.](https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/4-Connected.png)
 
 **Coordinates** of graph nodes are given in (x, y).
 
