@@ -6,12 +6,12 @@
 ***
 
 1. [Motivation](#motivation)
-2. [Examples](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#examples)
-3. [Definitions](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#definitions)
-4. [Algorithm](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#algorithm)
-    1. [Once a Region Finishes Loading](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#once-a-region-finishes-loading)
-    2. [During Play](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#during-play)
-5. [See Also](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#see-also)
+2. [Examples](#examples)
+3. [Definitions](#definitions)
+4. [Algorithm](#algorithm)
+    1. [Once a Region Finishes Loading](#once-a-region-finishes-loading)
+    2. [During Play](#during-play)
+5. [See Also](#see-also)
 
 ## Motivation
 
@@ -31,11 +31,11 @@ As the construction and updating of this list is likely to be one of the most ex
 
 ## Examples
 
-![Illustrations of 8 example valid Rooms.](https://github.com/mxashlynn/ParquetClassLibrary/blob/master/Wiki/Algorithms/Valid_Rooms.png)
+![Illustrations of 8 example valid Rooms.](https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Valid_Rooms.png)
 
 ***
 
-![Illustrations of 6 example invalid Rooms.](https://github.com/mxashlynn/ParquetClassLibrary/blob/master/Wiki/Algorithms/Invalid_Rooms.png)
+![Illustrations of 6 example invalid Rooms.](https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Invalid_Rooms.png)
 
 ## Definitions
 
@@ -204,4 +204,4 @@ A Space is said to be **Just Outside** a Potential Walkable Area iff:
 * Rooms
 * Room Recipes
 * Parquets
-* [Terminology](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Terminology)
+* [Terminology](https://github.com/mxashlynn/Parquet/wiki/Terminology)
