@@ -1,5 +1,6 @@
 # Detecting Rooms
 
+* Add more illustrations to the algorithm.
 * Add links to the See Also section.
 
 ***
