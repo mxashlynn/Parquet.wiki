@@ -5,7 +5,7 @@
 
 ***
 
-1. [Motivation](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#motivation)
+1. [Motivation](#motivation)
 2. [Examples](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#examples)
 3. [Definitions](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#definitions)
 4. [Algorithm](https://github.com/mxashlynn/ParquetClassLibrary/wiki/Room-Detection-and-Type-Assignment#algorithm)
