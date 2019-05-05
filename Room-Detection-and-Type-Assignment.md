@@ -31,9 +31,9 @@ As the construction and updating of this list is likely to be one of the most ex
 
 ## Examples
 
-<img src="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Valid_Rooms.png" alt="Illustrations of 8 example valid Rooms" width="370">
+<a href="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Valid_Rooms.png"><img src="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Valid_Rooms.png" alt="Illustrations of 8 example valid Rooms" width="370"></a>
 
-<img src ="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Invalid_Rooms.png" alt="Illustrations of 6 example invalid Rooms" width="742">
+<a href="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Invalid_Rooms.png"><img src="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/Invalid_Rooms.png" alt="Illustrations of 6 example invalid Rooms" width="370"></a>
 
 ## Definitions
 
