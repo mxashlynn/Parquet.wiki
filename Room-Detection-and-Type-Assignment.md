@@ -20,7 +20,7 @@ To represent these structures in terms of the game's mechanics, and to work with
 
 Of course, the player may have any number of intended purposes for a given construction.
 
-But from the perspective of the game's rules, it is necessary to keep a running list of all rooms that those rules recognize in the play space at any given time.
+But from the perspective of the game's rules, it is necessary to keep a running list of all rooms in the play space at any given time that those rules recognize.
 
 This list must be continually updated as the player plays.
 
