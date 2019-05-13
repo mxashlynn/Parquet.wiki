@@ -56,11 +56,11 @@ A **Liquid Block** is a Block marked as Liquid at design time. (E.g., water bloc
 
 The algorithm operates over Regions and Subregions.
 
-**Regions** are collections of ParquetStacks arranged in a rectilinear grid.  We can think of each Region as a graph where the each node is a particular ParquetStack.
+**Regions** are collections of ParquetStacks arranged in a rectilinear grid.  We can think of each Region as a graph where each node is a particular ParquetStack.
 
-**Subregions** are any subset of ParquetStacks that are contained in a Region.  Thus, they are a sub-graph.
+**Subregions** are any connected subset of ParquetStacks contained in a Region.  Thus, they are a sub-graph.
 
-**4-connected** means that any given node in these graphs may be connected to at most 4 other nodes, and that the connections exist in two orthogonal dimensions.
+**4-connected** means that any given node in these graphs may be connected to (have edges to) at most 4 other nodes, and that the connections exist in two orthogonal dimensions.
 
 <img src="https://github.com/mxashlynn/Parquet/blob/master/Wiki/Algorithms/4-Connected.png" alt="A node and its 4-connected neighbors." width="164">
 
