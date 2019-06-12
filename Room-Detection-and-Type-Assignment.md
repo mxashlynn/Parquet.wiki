@@ -153,8 +153,8 @@ A Space is said to be **Just Outside** a Potential Walkable Area iff:
                 1. Find the next Space in the direction of the extreme Coordinate and increment a Step Counter.
                     * If the next Space is an Enclosing Space, add it to the Seeds list and move on to the next Extreme.
                 2. Add the Step Counter to the number of Spaces in the VWA.
-                    * If the sum is greater than the maximum number of Walkable Spaces in a Room, then loop to step 1 above.
-                    * Otherwise, discard this Valid Walkable Area, it cannot be a Valid Room.
+                    * If the sum is less than the maximum number of Walkable Spaces in a Room, then loop to step 1 above.
+                    * Otherwise, discard this Valid Walkable Area, it cannot constitute a Valid Room.
             Note that the Step Counter is cumulative across all Extrema.
     2. We now have all Seeds.
 4. Find All Valid Perimeters
