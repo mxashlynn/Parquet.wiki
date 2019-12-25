@@ -7,3 +7,5 @@
 * Because there may be at least as many items as parquets the ItemID range has been defined using reflection to determine the amount of space in the parquet ranges.
 
 * Visual Studio 2019 seems to occasionally not run unit tests as expected, instead reporting old results stored in the cache.  Clearing the cache folder does the trick.  This post explains how clearing the test cache can be made a part of the project Clean build step:  https://blogs.msdn.microsoft.com/ploeh/2006/07/13/cleaning-away-the-testresults-folder/
+
+* I considered merging MapSpace with BeingLocation because they are nearly the same thing, but in this case the domains where they are used are so distinct it seemed wiser to reflect in their comments where and how they are used.  This decision can easily be changed down the road if the domains do end up overlapping.
