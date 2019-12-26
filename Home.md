@@ -8,8 +8,4 @@ Parquet targets the following features:
     6) A quest system encouraging players to build particular building types.
     7) Dialogue and narrative delivery.
 
-This is a work in progress; for now, please check out:
-
-* [Project Read Me](https://github.com/mxashlynn/Parquet/blob/master/README.md)
-* [Terminology](https://github.com/mxashlynn/Parquet/wiki/Terminology) used in this library
-* [Lessons Learned Living Document](https://github.com/mxashlynn/Parquet/wiki/Lessons-Learned-Living-Document)
+This is a work in progress; for now, please read all the pages listed and the [Project Read Me](https://github.com/mxashlynn/Parquet/blob/master/README.md).
