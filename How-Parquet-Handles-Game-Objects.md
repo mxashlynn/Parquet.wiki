@@ -1,6 +1,8 @@
-The vast majority of game objects in a given parquet game consist of details set at design time that do not change at any point during play.  Parquet tracks these as "entities".
+The vast majority of game objects in a given Parquet game consist of details set at design time that do not change at any point during play.  Parquet tracks these as "entities".
 
-This is _not_ an entity-component system.  Rather, it is a means of transforming database-like game object definitions into a series of immutable classes that are initialized at game start and referenced over and over again during play.
+This is _not_ an entity-component system.
+
+Rather, it is a means of transforming database-like game object definitions into a series of immutable classes that are initialized at game start and referenced over and over again during play.
 
 Here is how the system works.
 
@@ -13,15 +15,19 @@ Many different game objects can then share a single definition when working out 
 
 ## EntityIDs and EntityCollections
 
-As the analogy with C# classes would suggest, Parquet also provides a means to track individual instances of each Entity -- a way to have a collection of five individual bunnies, rather than simply the single Platonic ideal of Bunny.
+As the analogy with C# classes would suggest, Parquet also provides a means to track individual instances of each Entity -- a way to have a collection of five individual bunnies, rather than simply the idea of a bunny.
 
 These individuals are similar to C# object instances, and Parquet represents them as **EntityID**s.
 
-Individual game objects are represented and referenced as instances of EntityIDs within **EntityCollection**s.  A EntityCollection can contain any number of Entities of the same general sort -- bunnies with other critters, wooden planks with other types of flooring, and so on.
+Individual game objects are represented and referenced as instances of EntityIDs within **EntityCollection**s.  An EntityCollection can contain any number of Entities of the same general sort -- bunnies with other critters, wooden planks with other types of flooring, and so on.
 
 ## All: Where Entities Are Defined
 
-An EntityID is used to look up the singular Entity definition from the appropriate EntityCollection.  Most of the time, this is done via one of the canonical entity collections provided by the "**All**" super-collection.  This allows (hopefully!) fluent constructions in code such as `block1 = All.Parquets.Get<Block>(1)` where 1 is the ID.
+An EntityID is used to look up the singular Entity definition from the appropriate EntityCollection.  Most of the time, this is done via one of the canonical entity collections provided by the "**All**" super-collection.  This allows (hopefully!) fluent constructions in code such as
+
+`block1 = All.Parquets.Get<Block>(1)`
+
+where 1 is the ID.
 
 Using lines of code like this, the library looks up the game object definitions for any particular game object as needed when game rules are checked or game elements interact.
 
@@ -29,11 +35,17 @@ All is thus the source of truth about the parts of game objects that do not chan
 
 ## Entity Status
 
-Of course, even in a Parquet game many game objects have details that _do_ change over time.  If individual game objects must have mutable state like this, then a separate partner class captures those details.  Such classes always end in the word "Status", such as **ParquetStatus** for floors and blocks or **BeingStatus** for player characters and NPCs.
+Of course, even in a Parquet game many game objects have details that _do_ change over time.
+
+For example, one of the bunnies might hop over from the clover down to the brook, and the game would need to track where exactly that specific bunny had moved.
+
+If individual game objects must have mutable state like this, then a separate partner class captures those details.  Such classes always end in the word "Status"; examples include **ParquetStatus** for floors and blocks, or **BeingStatus** for player characters and NPCs.
 
 ## Entity Types and Sub-Types
 
-Most of the time when we are talking about a group of entities we are talking about a group of similar entities, such as those bunnies.  Many of the game objects that Parquet deals with can be grouped together like this into collections with shared charateristics.  In such a collection, Parquet guarantees that all the given entities have the same general type of information in their definition.
+Most of the time when we are talking about a group of entities we are talking about a group of similar entities, such as those bunnies.
+
+Many of the game objects that Parquet deals with can be grouped together like this into collections with shared characteristics.  In such a collection, Parquet guarantees that all the given entities have the same general type of information in their definition.
 
 - The types of Entities that Parquet knows about are:
     - Beings
@@ -49,7 +61,7 @@ Most of the time when we are talking about a group of entities we are talking ab
         - Crafting Recipes
         - Room Recipes
     - Quests
-    - Biome
+    - Biomes
     - Items
 
 Similar to how a C# compiler provides type-checking for C# objects, Parquet defines valid ID ranges for all Entity types and sub-types.
@@ -60,6 +72,10 @@ Sometimes we want to talk about entities that are not in the same formal group b
 
 For scenarios like this, Parquet provides a way to identify characteristics outside the scope of the formal definition.  Narrative, aesthetic, or mechanical features can be tagged to indicate what informal attributes they exhibit.
 
-This allows for the definition of Entities that rely on a loose category of other Entities.  For example, a volcanic Biome might be interested in every parquet that has the "Volcanic" tag, or a Candy recipe might be interested in any Item that has the "Sugary" tag.
+This allows for the definition of Entities that rely on a loose category of other Entities.  For example, a volcanic Biome might be interested in every parquet that has the "Volcanic" tag, or a candy Crafting Recipe might be interested in any Item with the "Sugary" tag.
 
-To support this kind of flexibility, more than one **EntityTag** can coexist on a specific Entity within the same entity entity category.
+To support this kind of flexibility, more than one **EntityTag** can coexist on a specific Entity.
+
+## More Details
+
+For more technical details, please read the remarks on the [Entity](https://github.com/mxashlynn/Parquet/blob/master/ParquetClassLibrary/Entity.cs) class and related classes.
