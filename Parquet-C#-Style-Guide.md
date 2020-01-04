@@ -48,15 +48,16 @@ Code in this library works to adhere to the following standards, with the unders
 - Comments go above the line or block they are commenting on, not below it.
 - Comments should be full sentences whenever possible.
 - Fill out the XML comment section for all methods and properties, even private ones.  Paige relies heavily on Intellisense exposing these via tooltips.
-- Use the #region macro liberally to collect related code elements.
+- Use the `#region` macro liberally to collect related code elements.
     - In particular, if a class is defined as `someClass : ISomeInterface`, then the implementation of that interface should be grouped together in a region as `#region ISomeInterface Implementation`
 ## Other Conventions
 - One return statement per non-void method.
 - If a method or property can be simplified into a single statement without compromising its safety, write it as an expression-bodied method.  For example:
     ```
-    public bool IsEmpty => EntityID.None == Floor &&
-                           EntityID.None == Block &&
-                           EntityID.None == Furnishing &&
-                           EntityID.None == Collectible;```
+    public bool IsEmpty
+        => EntityID.None == Floor
+        && EntityID.None == Block
+        && EntityID.None == Furnishing
+        && EntityID.None == Collectible;```
 ## Finally
 I am always open to constructive criticism on these guidelines, and for considering special cases.
