@@ -15,7 +15,7 @@ Code in this library works to adhere to the following standards, with the unders
 - One namespace per file, unless you are embedding namespaces to hide internal classes.
 - One class per file, except for internal classes or static classes that collect method extensions.
     - If you have a class of type `CustomType` and it is frequently collected in arrays, extension methods of the form
-    ```
+    ```cs
     Method(this CutomType[] inArrayArgument)
     ```
     should be located in a class named `CustomTypeArrayExtensions` at the bottom of the file in which `CustomType` is defined.
@@ -24,7 +24,7 @@ Code in this library works to adhere to the following standards, with the unders
 - Spaces, not tabs.
     - 4 spaces for each indentation level.
 - If continuation lines are not indented automatically, indent them until they match logically with the line they continue, as follows:
-    ```
+    ```cs
     var leastYValue = Spaces
                       .Select(space => space.Position.Y)
                       .Min();
@@ -37,13 +37,13 @@ Code in this library works to adhere to the following standards, with the unders
 - Generally, one statement or definition per line.
     - Long statements should be broken up into multiple lines to aid readability.
     - Linq statements should be broken up across multiple lines to aid readability as follows:
-    ```
+    ```cs
     var greatestXValue = Spaces
                          .Select(space => space.Position.X)
                          .Max();
     ```
     - Whenever possible, the ternary operator `?:` should be broken up across multiple lines in this fashion:
-    ```
+    ```cs
     return useCapitalLeters
         ? "Hello, World!"
         : "hello, world!";
@@ -52,7 +52,7 @@ Code in this library works to adhere to the following standards, with the unders
 - Use the `#region` macro liberally to collect related code elements.
     - In particular, if a class is defined as `someClass : ISomeInterface`, then the implementation of that interface should be grouped together in a region as `#region ISomeInterface Implementation`
     - Many Parquet classes are separated in this way:
-```
+    ```cs
     public class SomeClass : IInterface1, IInterface2
     {
         #region Class Defaults
@@ -78,7 +78,8 @@ Code in this library works to adhere to the following standards, with the unders
         #region Utilities
         // ToString() and other general purpose helper methods.
         #endregion
-    }```
+    }
+    ```
 ## Comment Conventions
 - Comments go on separate lines, not on the same line.
 - Comments go above the line or block they are commenting on, not below it.
@@ -87,18 +88,20 @@ Code in this library works to adhere to the following standards, with the unders
 - Think of `#region` titles as a type of comment.
 ## Other Conventions
 - Write each logical condition in an `if` statement on a separate line as follows:
-    ```
+    ```cs
     if (null != someVariable
         && null != someOtherVariable
     {
         // Do something.
-    }```
-- If a method or property can be simplified into a single statement without compromising its safety or legibility, write it in expression-bodied form.  For example:
+    }
     ```
+- If a method or property can be simplified into a single statement without compromising its safety or legibility, write it in expression-bodied form.  For example:
+    ```cs
     public bool IsEmpty
         => EntityID.None == Floor
         && EntityID.None == Block
         && EntityID.None == Furnishing
-        && EntityID.None == Collectible;```
+        && EntityID.None == Collectible;
+    ```
 ## Finally
 I am always open to constructive criticism on these guidelines, and for considering special cases.
