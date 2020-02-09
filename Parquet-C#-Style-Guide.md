@@ -23,10 +23,16 @@ Code in this library works to adhere to the following standards, with the unders
 ## File Format
 - Spaces, not tabs.
     - 4 spaces for each indentation level.
+- If continuation lines are not indented automatically, indent them until they match logically with the line they continue, as follows:
+    ```
+    var leastYValue = Spaces
+                      .Select(space => space.Position.Y)
+                      .Min();
+    ```
 
 ## File Layout
 - One blank line between using directives and namespace declarations.
-- One blank line between class defintions.
+- One blank line between class definitions.
 - One blank line between every property, field, and method.
 - Generally, one statement or definition per line.
     - Long statements should be broken up into multiple lines to aid readability.
@@ -43,14 +49,50 @@ Code in this library works to adhere to the following standards, with the unders
         : "hello, world!";
     ```
 - Using directives before the outermost namespace, unless you are embedding the namespace reference to hide it from client code.
+- Use the `#region` macro liberally to collect related code elements.
+    - In particular, if a class is defined as `someClass : ISomeInterface`, then the implementation of that interface should be grouped together in a region as `#region ISomeInterface Implementation`
+    - Many Parquet classes are separated in this way:
+```
+    public class SomeClass : IInterface1, IInterface2
+    {
+        #region Class Defaults
+        // Any constants, readonly static variables, or default values.
+        #endregion
+
+        #region Characteristics
+        // Fields representing state that does NOT change while that game is running.
+        #endregion
+
+        #region Status
+        // Fields representing state that DOES change while that game is running.
+        #endregion
+
+        #region IInterface1 Implementation
+        // Methods implementing IInterface1
+        #endregion
+
+        #region IInterface2 Implementation
+        // Methods implementing IInterface2
+        #endregion
+
+        #region Utilities
+        // ToString() and other general purpose helper methods.
+        #endregion
+    }```
 ## Comment Conventions
 - Comments go on separate lines, not on the same line.
 - Comments go above the line or block they are commenting on, not below it.
 - Comments should be full sentences whenever possible.
-- Fill out the XML comment section for all methods and properties, even private ones.  Paige relies heavily on Intellisense exposing these via tooltips.
-- Use the `#region` macro liberally to collect related code elements.
-    - In particular, if a class is defined as `someClass : ISomeInterface`, then the implementation of that interface should be grouped together in a region as `#region ISomeInterface Implementation`
+- Fill out the XML comment section for all methods and properties, even private ones.  Paige relies heavily on these.
+- Think of `#region` titles as a type of comment.
 ## Other Conventions
+- Write each logical condition in an `if` statement on a separate line as follows:
+    ```
+    if (null != someVariable
+        && null != someOtherVariable
+    {
+        // Do something.
+    }```
 - If a method or property can be simplified into a single statement without compromising its safety or legibility, write it in expression-bodied form.  For example:
     ```
     public bool IsEmpty
