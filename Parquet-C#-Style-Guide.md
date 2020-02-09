@@ -3,7 +3,8 @@ Code in this library works to adhere to the following standards, with the unders
 ## Overall
 
 - Generally, favor verbosity in names.
-- Generally, favor more short lines of code over fewer long lines of code. 
+- Generally, favor more short lines of code over fewer long lines of code.
+    - An exception is made for fluent concatenation of method calls, as in Linq.
 - Generally, favor more comments than fewer.
 - Generally, follow Microsoft's [C# Coding Conventions](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/inside-a-program/coding-conventions), with the following additions and changes.
 
