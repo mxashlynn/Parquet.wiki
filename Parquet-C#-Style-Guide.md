@@ -51,8 +51,7 @@ Code in this library works to adhere to the following standards, with the unders
 - Use the `#region` macro liberally to collect related code elements.
     - In particular, if a class is defined as `someClass : ISomeInterface`, then the implementation of that interface should be grouped together in a region as `#region ISomeInterface Implementation`
 ## Other Conventions
-- One return statement per non-void method.
-- If a method or property can be simplified into a single statement without compromising its safety, write it in expression-bodied form.  For example:
+- If a method or property can be simplified into a single statement without compromising its safety or legibility, write it in expression-bodied form.  For example:
     ```
     public bool IsEmpty
         => EntityID.None == Floor
