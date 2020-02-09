@@ -68,6 +68,10 @@ Code in this library works to adhere to the following standards, with the unders
         // Fields representing state that DOES change while that game is running.
         #endregion
 
+        #region Initialization
+        // Constructors.
+        #endregion
+
         #region IInterface1 Implementation
         // Methods implementing IInterface1
         #endregion
